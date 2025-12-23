@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Upload Foto</title>
+
+    <!-- WAJIB -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Input Nama</h2>
+    <p>Masukkan nama Anda lalu tekan tombol submit</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="nama" placeholder="Masukkan nama" required>
+        <input type="file" name="foto" accept="image/*">
+        <button type="submit">Kirim</button>
+    </form>
+
+    {% if nama %}
+    <div class="result">
+        Halo, <b>{{ nama }}</b> 👋
+    </div>
+    {% endif %}
+
+    {% if foto %}
+    <img src="{{ url_for('static', filename='uploads/' + foto) }}" class="foto">
+    {% endif %}
+</div>
+
+</body>
+</html>
